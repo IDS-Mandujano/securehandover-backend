@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { errorHandler } from './middleware/error.middleware.js';
 import { profileRouter } from './modules/profile/profile.routes.js';
 import { identityRouter } from './modules/identity/identity.routes.js';
+import { listingsRouter } from './modules/listings/listings.routes.js';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/identity', identityRouter);
+app.use('/api/v1/listings', listingsRouter);
 
 app.use(errorHandler);
 
