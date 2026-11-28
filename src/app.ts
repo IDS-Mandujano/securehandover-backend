@@ -8,6 +8,10 @@ import { identityRouter } from './modules/identity/identity.routes.js';
 import { listingsRouter } from './modules/listings/listings.routes.js';
 import { offersRouter } from './modules/offers/offers.routes.js';
 import { handoversRouter } from './modules/handovers/handovers.routes.js';
+import { certificatesRouter } from './modules/certificates/certificates.routes.js';
+import { reviewsRouter } from './modules/reviews/reviews.routes.js';
+import { helpRouter } from './modules/help/help.routes.js';
+import { authRouter } from './modules/auth/auth.routes.js';
 
 const app = express();
 
@@ -25,11 +29,15 @@ app.get('/health', (_req, res) => {
   });
 });
 
+app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/identity', identityRouter);
 app.use('/api/v1/listings', listingsRouter);
 app.use('/api/v1/offers', offersRouter);
 app.use('/api/v1/handovers', handoversRouter);
+app.use('/api/v1/handovers', reviewsRouter);
+app.use('/api/v1/certificates', certificatesRouter);
+app.use('/api/v1/help', helpRouter);
 
 app.use(errorHandler);
 
