@@ -6,6 +6,8 @@ import { errorHandler } from './middleware/error.middleware.js';
 import { profileRouter } from './modules/profile/profile.routes.js';
 import { identityRouter } from './modules/identity/identity.routes.js';
 import { listingsRouter } from './modules/listings/listings.routes.js';
+import { offersRouter } from './modules/offers/offers.routes.js';
+import { handoversRouter } from './modules/handovers/handovers.routes.js';
 
 const app = express();
 
@@ -26,6 +28,8 @@ app.get('/health', (_req, res) => {
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/identity', identityRouter);
 app.use('/api/v1/listings', listingsRouter);
+app.use('/api/v1/offers', offersRouter);
+app.use('/api/v1/handovers', handoversRouter);
 
 app.use(errorHandler);
 
