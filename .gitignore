@@ -1,1 +1,6 @@
+#Files
 /documentation
+
+#config
+.env
+/node_modules
